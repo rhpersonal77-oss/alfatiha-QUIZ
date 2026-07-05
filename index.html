@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Fatiha Extensive Study Quiz</title>
+    <script>
+        tailwind = window.tailwind || {};
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkplum: {
+                            900: '#1c0c24',
+                            950: '#0f0515',
+                        },
+                        neonpink: {
+                            400: '#f472b6',
+                            500: '#ec4899',
+                            600: '#db2777',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f0515;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2e103f;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #db2777;
+        }
+        body {
+            --study-scale: 1.12;
+            font-size: 18px;
+            line-height: 1.7;
+            background:
+                radial-gradient(circle at 22% 8%, rgba(190, 24, 93, 0.26), transparent 32rem),
+                radial-gradient(circle at 82% 20%, rgba(126, 34, 206, 0.24), transparent 34rem),
+                radial-gradient(circle at 52% 60%, rgba(219, 39, 119, 0.12), transparent 38rem),
+                linear-gradient(135deg, #17081f 0%, #0f0515 44%, #210b2e 100%);
+            background-attachment: fixed;
+        }
+        body.font-size-normal {
+            --study-scale: 1;
+        }
+        body.font-size-large {
+            --study-scale: 1.12;
+        }
+        body.font-size-xlarge {
+            --study-scale: 1.28;
+        }
+        .cozy-bg-glow {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .cozy-bg-glow-1 {
+            top: -8rem;
+            left: 10%;
+            width: 34rem;
+            height: 34rem;
+            background: rgba(147, 51, 234, 0.28);
+        }
+        .cozy-bg-glow-2 {
+            top: 15rem;
+            right: 7%;
+            width: 32rem;
+            height: 32rem;
+            background: rgba(219, 39, 119, 0.20);
+        }
+        .cozy-bg-glow-3 {
+            bottom: -10rem;
+            left: 32%;
+            width: 38rem;
+            height: 38rem;
+            background: rgba(88, 28, 135, 0.24);
+        }
+        .safe-gradient-text {
+            color: #fce7f3;
+            background-image: linear-gradient(90deg, #f9a8d4, #d8b4fe);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+            .safe-gradient-text {
+                -webkit-text-fill-color: transparent;
+            }
+        }
+        .quiz-text,
+        .quiz-question,
+        .quiz-option,
+        textarea {
+            font-size: calc(1rem * var(--study-scale)) !important;
+            line-height: 1.75 !important;
+        }
+        .section-title {
+            font-size: clamp(calc(1.7rem * var(--study-scale)), 2vw, calc(2.35rem * var(--study-scale))) !important;
+            line-height: 1.2 !important;
+        }
+        .quiz-option {
+            width: 100%;
+            text-align: left;
+            padding: 0.9rem 1rem;
+            border-radius: 0.85rem;
+            border: 1px solid rgba(88, 28, 135, 0.75);
+            background: rgba(15, 5, 21, 0.72);
+            color: #f5e8ff;
+            transition: all 160ms ease;
+        }
+        .quiz-option:hover {
+            border-color: rgba(244, 114, 182, 0.75);
+            background: rgba(80, 7, 36, 0.42);
+        }
+        .quiz-option.selected {
+            border-color: rgba(244, 114, 182, 0.95);
+            background: rgba(131, 24, 67, 0.45);
+            box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.14);
+        }
+        .quiz-option.correct {
+            border-color: rgba(74, 222, 128, 0.9);
+            background: rgba(20, 83, 45, 0.5);
+        }
+        .quiz-option.incorrect {
+            border-color: rgba(248, 113, 113, 0.9);
+            background: rgba(127, 29, 29, 0.5);
+        }
+        .journal-textarea {
+            background: linear-gradient(135deg, rgba(28, 12, 36, 0.96), rgba(55, 18, 69, 0.82)) !important;
+            color: #fce7f3 !important;
+            border: 1px solid rgba(244, 114, 182, 0.28) !important;
+            box-shadow: inset 0 1px 18px rgba(15, 5, 21, 0.55), 0 12px 30px rgba(15, 5, 21, 0.18);
+            caret-color: #f9a8d4;
+        }
+        .journal-textarea::placeholder {
+            color: rgba(216, 180, 254, 0.55) !important;
+        }
+        .journal-textarea:focus {
+            border-color: rgba(244, 114, 182, 0.8) !important;
+            box-shadow: inset 0 1px 18px rgba(15, 5, 21, 0.55), 0 0 0 3px rgba(219, 39, 119, 0.18);
+        }
+    </style>
+</head>
+<body id="main-body" class="font-size-large bg-darkplum-950 text-purple-100 min-h-screen flex flex-col font-sans selection:bg-neonpink-500 selection:text-white">
+    <div class="cozy-bg-glow cozy-bg-glow-1"></div>
+    <div class="cozy-bg-glow cozy-bg-glow-2"></div>
+    <div class="cozy-bg-glow cozy-bg-glow-3"></div>
+
+    <header class="bg-darkplum-900/80 backdrop-blur-md sticky top-0 z-50 border-b border-purple-950 shadow-md">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+                <div class="bg-gradient-to-tr from-pink-600 to-purple-600 p-3 rounded-2xl shadow-lg shadow-pink-500/10 text-white">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-black tracking-wider safe-gradient-text">AL-FATIHA STUDY QUIZ</h1>
+                    <p class="text-xs sm:text-sm text-pink-400/80 font-mono tracking-widest uppercase">Husband & Wife Review Companion</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <div class="flex items-center space-x-2 bg-darkplum-950 px-3 py-2 rounded-2xl border border-purple-950/60 shadow-inner">
+                    <span class="text-xs font-bold text-pink-300 hidden sm:inline">Text:</span>
+                    <button onclick="changeFontSize('normal')" id="btn-size-normal" class="text-xs font-bold px-2.5 py-1 rounded-lg text-purple-300 hover:text-white transition-all">Reg</button>
+                    <button onclick="changeFontSize('large')" id="btn-size-large" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-pink-600 text-white transition-all shadow-md">Lrg</button>
+                    <button onclick="changeFontSize('xlarge')" id="btn-size-xlarge" class="text-xs font-bold px-2.5 py-1 rounded-lg text-purple-300 hover:text-white transition-all">XL</button>
+                </div>
+                <button onclick="gradeQuiz()" class="px-5 py-3 rounded-xl bg-neonpink-600 hover:bg-neonpink-500 text-white text-sm font-black shadow-md transition-all">Check Quiz</button>
+                <button onclick="resetQuiz()" class="px-5 py-3 rounded-xl bg-darkplum-950 border border-purple-900 text-purple-200 hover:text-white text-sm font-bold transition-all">Reset</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-6 md:py-10 z-10 space-y-8">
+        <section class="bg-darkplum-900/65 border border-purple-950 rounded-3xl p-8 shadow-2xl space-y-5">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div class="space-y-3">
+                    <span class="text-xs font-black text-pink-400 font-mono tracking-widest uppercase">Extensive Review</span>
+                    <h2 class="section-title safe-gradient-text font-black">A Warm Quiz for the Whole Study Guide</h2>
+                    <p class="quiz-text text-purple-200/90 max-w-4xl">
+                        Work through the questions slowly. Choose one answer for each graded question, then use the reflection boxes at the bottom for a couple-study conversation.
+                    </p>
+                </div>
+                <div class="bg-darkplum-950/85 border border-pink-500/30 rounded-2xl p-5 min-w-[16rem] shadow-inner">
+                    <p class="text-xs uppercase tracking-widest font-black text-pink-300">Current Score</p>
+                    <p id="score-display" class="text-4xl font-black text-white mt-1">-- / 45</p>
+                    <p id="score-message" class="text-sm text-purple-300 mt-1">Complete the quiz, then check it.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-3 pt-2">
+                <a href="#section-lexicon" class="text-center rounded-xl border border-purple-900 bg-darkplum-950/70 px-3 py-3 text-sm font-bold text-purple-200 hover:border-pink-500 transition-all">Lexicon</a>
+                <a href="#section-meanings" class="text-center rounded-xl border border-purple-900 bg-darkplum-950/70 px-3 py-3 text-sm font-bold text-purple-200 hover:border-pink-500 transition-all">Meanings</a>
+                <a href="#section-story" class="text-center rounded-xl border border-purple-900 bg-darkplum-950/70 px-3 py-3 text-sm font-bold text-purple-200 hover:border-pink-500 transition-all">Story</a>
+                <a href="#section-recitation" class="text-center rounded-xl border border-purple-900 bg-darkplum-950/70 px-3 py-3 text-sm font-bold text-purple-200 hover:border-pink-500 transition-all">Recitation</a>
+                <a href="#section-exam-prep" class="text-center rounded-xl border border-purple-900 bg-darkplum-950/70 px-3 py-3 text-sm font-bold text-purple-200 hover:border-pink-500 transition-all">Exam Prep</a>
+                <a href="#section-reflection" class="text-center rounded-xl border border-purple-900 bg-darkplum-950/70 px-3 py-3 text-sm font-bold text-purple-200 hover:border-pink-500 transition-all">Reflection</a>
+            </div>
+        </section>
+
+        <section id="section-lexicon" class="quiz-section bg-darkplum-900/60 border border-purple-950 rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">📚</span>
+                <h2 class="section-title safe-gradient-text font-black">Part 1: Word-by-Word Lexicon</h2>
+            </div>
+            <div id="lexicon-questions" class="space-y-5"></div>
+        </section>
+
+        <section id="section-meanings" class="quiz-section bg-darkplum-900/60 border border-purple-950 rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">✨</span>
+                <h2 class="section-title safe-gradient-text font-black">Part 2: Meanings & Heart Reflections</h2>
+            </div>
+            <div id="meanings-questions" class="space-y-5"></div>
+        </section>
+
+        <section id="section-story" class="quiz-section bg-darkplum-900/60 border border-purple-950 rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">📜</span>
+                <h2 class="section-title safe-gradient-text font-black">Part 3: Story, Names & Virtues</h2>
+            </div>
+            <div id="story-questions" class="space-y-5"></div>
+        </section>
+
+        <section id="section-recitation" class="quiz-section bg-darkplum-900/60 border border-purple-950 rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">🎤</span>
+                <h2 class="section-title safe-gradient-text font-black">Part 4: Recitation & Tajweed</h2>
+            </div>
+            <div id="recitation-questions" class="space-y-5"></div>
+        </section>
+
+        <section id="section-exam-prep" class="quiz-section bg-darkplum-900/60 border border-purple-950 rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">📝</span>
+                <h2 class="section-title safe-gradient-text font-black">Part 5: Exam Prep Challenge</h2>
+            </div>
+            <p class="quiz-text text-purple-200/90">
+                These questions are more detailed on purpose. They mix grammar, meaning, recitation, and reflection so you can practice remembering Al-Fatiha as one connected Surah.
+            </p>
+            <div id="exam-prep-questions" class="space-y-5"></div>
+
+            <div id="bottom-score-panel" class="bg-darkplum-950/85 border border-pink-500/35 rounded-3xl p-6 md:p-8 shadow-2xl space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div>
+                        <span class="text-xs font-black text-pink-400 font-mono tracking-widest uppercase">Final Quiz Check</span>
+                        <h3 class="text-2xl md:text-3xl font-black text-white mt-1">Check your score here, after the last graded question.</h3>
+                        <p id="bottom-score-message" class="quiz-text text-purple-300 mt-2">Complete the quiz, then check it. Your answers and explanations will appear above.</p>
+                    </div>
+                    <div class="bg-purple-950/55 border border-purple-900/70 rounded-2xl p-5 min-w-[16rem] text-center">
+                        <p class="text-xs uppercase tracking-widest font-black text-pink-300">Score</p>
+                        <p id="bottom-score-display" class="text-4xl font-black text-white mt-1">-- / 45</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="gradeQuiz()" class="px-6 py-3 rounded-xl bg-neonpink-600 hover:bg-neonpink-500 text-white font-black shadow-md transition-all">Check Graded Questions</button>
+                    <button onclick="resetQuiz()" class="px-6 py-3 rounded-xl bg-darkplum-950 border border-purple-900 text-purple-200 hover:text-white font-bold transition-all">Reset Quiz</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-reflection" class="bg-darkplum-900/60 border border-purple-950 rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">☕</span>
+                <h2 class="section-title safe-gradient-text font-black">Part 6: Couple Reflection Questions</h2>
+            </div>
+            <p class="quiz-text text-purple-200/90">
+                These are not graded. They are here to turn the quiz into a conversation and help the study settle into real life.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="space-y-2">
+                    <label class="text-sm font-bold text-pink-300">1. Which verse felt most personal tonight, and why?</label>
+                    <textarea class="journal-textarea w-full min-h-32 p-4 rounded-xl focus:outline-none" placeholder="Write your reflection here..."></textarea>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-bold text-pink-300">2. Which word from the lexicon do we want to remember during salah?</label>
+                    <textarea class="journal-textarea w-full min-h-32 p-4 rounded-xl focus:outline-none" placeholder="Write your reflection here..."></textarea>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-bold text-pink-300">3. What is one recitation sound we can practice together?</label>
+                    <textarea class="journal-textarea w-full min-h-32 p-4 rounded-xl focus:outline-none" placeholder="Write your reflection here..."></textarea>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-bold text-pink-300">4. What is one habit we can start from the guidance of Al-Fatiha?</label>
+                    <textarea class="journal-textarea w-full min-h-32 p-4 rounded-xl focus:outline-none" placeholder="Write your reflection here..."></textarea>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-darkplum-900/40 border-t border-purple-950/60 py-6 mt-12 text-center text-xs text-purple-300/70 z-10">
+        <div class="max-w-5xl mx-auto px-4 space-y-2">
+            <p>Made as a companion quiz for your Al-Fatiha study guide.</p>
+            <p>&copy; 2026 study companion suite.</p>
+        </div>
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                section: "lexicon",
+                q: "What does “Bi” mean in the opening phrase?",
+                options: ["In", "All praise", "Guide", "Day"],
+                answer: 0,
+                explain: "“Bi” is the prefix/preposition meaning “In.”"
+            },
+            {
+                section: "lexicon",
+                q: "What does “Ismi” mean?",
+                options: ["Lord", "Name", "Straight", "Mercy"],
+                answer: 1,
+                explain: "“Ismi” means “Name,” forming “In the Name” with “Bi.”"
+            },
+            {
+                section: "lexicon",
+                q: "In the guide, “Ar-Rahman” is translated as:",
+                options: ["Most Gracious", "Master", "Most Merciful", "Lord"],
+                answer: 2,
+                explain: "The guide aligns Ar-Rahman with “Most Merciful.”"
+            },
+            {
+                section: "lexicon",
+                q: "In the guide, “Ar-Raheem” is translated as:",
+                options: ["Most Gracious", "All praise", "The worlds", "Judgment"],
+                answer: 0,
+                explain: "The guide aligns Ar-Raheem with “Most Gracious.”"
+            },
+            {
+                section: "lexicon",
+                q: "“Al-hamdu” represents praise combined with:",
+                options: ["Fear only", "Love and gratitude", "Silence", "Travel"],
+                answer: 1,
+                explain: "The study notes describe Al-hamdu as total praise with love and deep gratitude."
+            },
+            {
+                section: "lexicon",
+                q: "What does “Lil-lahee” mean in the guide?",
+                options: ["Guide us", "Upon them", "Belongs to Allah", "Those who"],
+                answer: 2,
+                explain: "“Lil-lahee” means “Belongs to Allah.”"
+            },
+            {
+                section: "lexicon",
+                q: "What is “Rabb” described as?",
+                options: ["Lord, Master, and Sustainer", "A negative particle", "A day", "A verb stem only"],
+                answer: 0,
+                explain: "Rabb is Lord, Master, and Sustainer: the caretaker who nurtures creation."
+            },
+            {
+                section: "lexicon",
+                q: "What does “Al-'Alamin” refer to?",
+                options: ["One person", "Every created world/all creations", "Only angels", "Only humans"],
+                answer: 1,
+                explain: "The guide says Al-'Alamin represents all worlds and all creations."
+            },
+            {
+                section: "lexicon",
+                q: "“Maliki” is connected to which meaning?",
+                options: ["Straight", "Master", "Not", "We seek help"],
+                answer: 1,
+                explain: "Maliki means Master, the Sovereign and ultimate owner."
+            },
+            {
+                section: "lexicon",
+                q: "“Ad-Deen” in “Yawm Ad-Deen” points to:",
+                options: ["The path", "The final accountability/judgment", "Bestowed blessings", "A throat letter"],
+                answer: 1,
+                explain: "Ad-Deen refers to judgment, reckoning, and final accountability."
+            },
+            {
+                section: "lexicon",
+                q: "Why is “Eyyaka” important grammatically?",
+                options: ["It means “day.”", "It creates exclusivity: You alone.", "It means “worlds.”", "It is a throat letter."],
+                answer: 1,
+                explain: "Placing Eyyaka first locks the focus: only You."
+            },
+            {
+                section: "lexicon",
+                q: "Which word means “Guide” as a direct supplication?",
+                options: ["Ehdee", "Ghayri", "Latheena", "Wa"],
+                answer: 0,
+                explain: "Ehdee is the imperative supplication: Guide."
+            },
+            {
+                section: "lexicon",
+                q: "What does “Mustaqeem” describe?",
+                options: ["A straight path", "A hidden name", "A journal note", "A reciter"],
+                answer: 0,
+                explain: "Mustaqeem means straight: without bends, curves, or shortcuts."
+            },
+            {
+                section: "lexicon",
+                q: "“Latheena” means:",
+                options: ["Upon them", "Those who", "Not / no", "And"],
+                answer: 1,
+                explain: "Latheena is a relative pronoun meaning “those who.”"
+            },
+            {
+                section: "lexicon",
+                q: "Which phrase means “Upon them”?",
+                options: ["Alayhim", "An'am", "Ta", "La"],
+                answer: 0,
+                explain: "Alayhim means “Upon them.”"
+            },
+            {
+                section: "meanings",
+                q: "The guide describes Surah Al-Fatiha as a spiritual:",
+                options: ["Map of trade routes", "Dialogue between us and Allah", "List of historical dates", "Alphabet chart only"],
+                answer: 1,
+                explain: "The meaning section frames Al-Fatiha as a spiritual dialogue."
+            },
+            {
+                section: "meanings",
+                q: "What is the heart reflection behind beginning “In the Name of Allah”?",
+                options: ["To seek blessings and begin with Him", "To end the prayer quickly", "To avoid gratitude", "To name the speaker"],
+                answer: 0,
+                explain: "The guide says we begin in His Name to seek blessings."
+            },
+            {
+                section: "meanings",
+                q: "What does “Al-hamdu” include beyond simple praise?",
+                options: ["Love and gratitude", "Anger and haste", "Only memorization", "Only grammar"],
+                answer: 0,
+                explain: "Al-hamdu is total praise with love and deep gratitude."
+            },
+            {
+                section: "meanings",
+                q: "Why is mercy repeated in Verse 3?",
+                options: ["To show authority rooted in mercy", "To add a random repetition", "To remove accountability", "To make the verse longer"],
+                answer: 0,
+                explain: "The guide says His sovereignty and authority are rooted in overflowing mercy."
+            },
+            {
+                section: "meanings",
+                q: "What does “Master of the Day of Judgment” give us?",
+                options: ["Perspective on accountability", "A grammar exception only", "A cooking rule", "A travel direction"],
+                answer: 0,
+                explain: "It reminds us of ultimate accountability before Allah."
+            },
+            {
+                section: "meanings",
+                q: "Why does the guide call Verse 5 the turning point?",
+                options: ["We move into direct worship and asking for help", "It changes languages", "It starts the story section", "It names the throat letters"],
+                answer: 0,
+                explain: "Verse 5 declares worship for Allah alone and seeking help from Him alone."
+            },
+            {
+                section: "meanings",
+                q: "What is the ultimate prayer in the guide?",
+                options: ["Guide us to the straight path", "Make the page brighter", "Give us a title", "Show us a shortcut"],
+                answer: 0,
+                explain: "The guide calls guidance to the straight path the ultimate prayer."
+            },
+            {
+                section: "story",
+                q: "Which hadith collection is mentioned for the conversational Hadith Qudsi?",
+                options: ["Sahih Muslim", "A modern diary", "A grammar textbook", "A map book"],
+                answer: 0,
+                explain: "The guide cites Sahih Muslim for the divided prayer dialogue."
+            },
+            {
+                section: "story",
+                q: "In the Hadith Qudsi, when the servant says Al-hamdu lil-lahi Rabbil-'alamin, Allah says:",
+                options: ["My servant has praised Me.", "My servant has forgotten Me.", "This is not prayer.", "Begin again."],
+                answer: 0,
+                explain: "The guide records the response: “My servant has praised Me.”"
+            },
+            {
+                section: "story",
+                q: "What does Umm al-Kitab mean?",
+                options: ["Mother of the Book", "The hidden letter", "The bottom throat", "The scorpion cure"],
+                answer: 0,
+                explain: "Umm al-Kitab is translated as “Mother of the Book.”"
+            },
+            {
+                section: "story",
+                q: "As-Sab'al-Mathani refers to:",
+                options: ["The seven oft-repeated verses", "Six throat letters", "Three journal prompts", "Two reciters"],
+                answer: 0,
+                explain: "The guide connects As-Sab'al-Mathani with the seven oft-repeated verses."
+            },
+            {
+                section: "story",
+                q: "The scorpion sting cure story is recorded in:",
+                options: ["Sahih Al-Bukhari", "A navigation tab", "A color palette", "A memorization tracker"],
+                answer: 0,
+                explain: "The guide says the miracle story is recorded in Sahih Al-Bukhari."
+            },
+            {
+                section: "story",
+                q: "What did the companion recite over the tribal chief?",
+                options: ["Surah Al-Fatiha", "A poem", "A list of names", "The alphabet only"],
+                answer: 0,
+                explain: "The companion recited Surah Al-Fatiha as ruqyah."
+            },
+            {
+                section: "recitation",
+                q: "How many throat letters does the guide list?",
+                options: ["6", "3", "7", "10"],
+                answer: 0,
+                explain: "The recitation guide lists six throat letters."
+            },
+            {
+                section: "recitation",
+                q: "Which two letters are listed at the top of the throat?",
+                options: ["Ghayn and Khaa", "Hamzah and soft Haa", "'Ayn and sharp Haa", "Daad and La"],
+                answer: 0,
+                explain: "Top throat: Ghayn and Khaa."
+            },
+            {
+                section: "recitation",
+                q: "Which two letters are listed in the middle of the throat?",
+                options: ["'Ayn and Haa (ح)", "Ghayn and Khaa", "Hamzah and هـ", "Wa and La"],
+                answer: 0,
+                explain: "Middle throat: 'Ayn and the sharp Haa (ح)."
+            },
+            {
+                section: "recitation",
+                q: "Which two letters are listed at the bottom/deepest throat?",
+                options: ["هـ and Hamzah", "Ghayn and Khaa", "'Ayn and ح", "Daad and Sirat"],
+                answer: 0,
+                explain: "Bottom throat: soft Haa (هـ) and Hamzah."
+            },
+            {
+                section: "recitation",
+                q: "How does the guide suggest practicing 'Ayn?",
+                options: ["Notice the middle-throat squeeze when swallowing", "Only whisper it", "Tap the teeth", "Hold the nose closed"],
+                answer: 0,
+                explain: "The guide uses swallowing to feel the middle-throat contraction for 'Ayn."
+            },
+            {
+                section: "recitation",
+                q: "How does the guide suggest practicing Ghayn?",
+                options: ["Think of a smooth gargling sound", "Make a simple English D", "Smile silently", "Skip the sound"],
+                answer: 0,
+                explain: "Ghayn is practiced like a smooth upper-throat gargle."
+            },
+            {
+                section: "recitation",
+                q: "What should you avoid with the heavy Daad (ض)?",
+                options: ["Turning it into a simple English D", "Touching the side of the tongue", "Making it heavy", "Practicing it slowly"],
+                answer: 0,
+                explain: "The guide warns not to turn Daad into a simple English D."
+            },
+            {
+                section: "examPrep",
+                q: "You are explaining the opening phrase “Bi-Ismi Ar-Rahman Ar-Raheem” from memory. Which answer best connects the grammar and meaning together?",
+                options: ["It begins “In the Name,” then names Allah through mercy and graciousness.", "It mainly lists the Day of Judgment.", "It asks for the straight path before praise.", "It describes the scorpion cure story."],
+                answer: 0,
+                explain: "The opening joins “Bi” and “Ismi” as “In the Name,” then names Allah with Ar-Rahman and Ar-Raheem."
+            },
+            {
+                section: "examPrep",
+                q: "If an exam asks why “Al-hamdu Lil-lahee” is more than casual thanks, which explanation is strongest?",
+                options: ["It means all true praise and gratitude belong to Allah, with love included.", "It only means a person said thank you one time.", "It is only a tajweed rule for the throat.", "It means “not of those who went astray.”"],
+                answer: 0,
+                explain: "The guide treats Al-hamdu as total praise with love and gratitude, and Lil-lahee shows it belongs to Allah."
+            },
+            {
+                section: "examPrep",
+                q: "Which sequence best captures the spiritual movement of the Surah from the guide?",
+                options: ["Begin in Allah’s Name, praise Him, recognize mercy and judgment, pledge worship, ask for guidance.", "Ask for guidance first, then name the throat letters, then end with praise.", "Start with the scorpion story, then practice Daad, then write journal notes.", "Begin with negation, skip worship, and only discuss grammar."],
+                answer: 0,
+                explain: "The Surah moves from Allah’s Name and praise into mercy, accountability, worship, help, and guidance."
+            },
+            {
+                section: "examPrep",
+                q: "A student says “Eyyaka na'budu wa eyyaka nasta'een” means “we worship and seek help from many sources.” What correction best matches the guide?",
+                options: ["No: Eyyaka places “You alone” first, showing worship and help are directed exclusively to Allah.", "Yes: the phrase is about many helpers.", "No: the phrase only means “Day of Judgment.”", "Yes: because Wa always means multiple gods."],
+                answer: 0,
+                explain: "Eyyaka creates exclusivity: You alone we worship, and You alone we seek help from."
+            },
+            {
+                section: "examPrep",
+                q: "Which answer best explains why Verse 6 is called the ultimate prayer in the study guide?",
+                options: ["Because guidance to the straight path is the clearest request for Allah’s direction and pleasure.", "Because it is the longest verse in the guide.", "Because it only discusses pronunciation.", "Because it removes the need for worship."],
+                answer: 0,
+                explain: "The guide highlights guidance as the ultimate thing to ask for: the straight path to Allah’s pleasure."
+            },
+            {
+                section: "examPrep",
+                q: "When comparing the two avoided paths in Verse 7, which distinction best prepares you for an exam answer?",
+                options: ["Those who earned anger knew truth but acted against it; those who went astray acted without knowledge.", "Both groups are exactly the same with no distinction.", "The verse only names blessed people and no avoided paths.", "The distinction is between top and bottom throat letters."],
+                answer: 0,
+                explain: "The guide distinguishes acting against known truth from acting without knowledge."
+            },
+            {
+                section: "examPrep",
+                q: "Which answer connects the Hadith Qudsi to the experience of reciting Al-Fatiha in prayer?",
+                options: ["It shows Al-Fatiha as a dialogue where Allah responds to the servant’s recitation.", "It shows Al-Fatiha is only a vocabulary list.", "It says the servant should not ask for guidance.", "It replaces the meaning of Al-hamdu with tajweed only."],
+                answer: 0,
+                explain: "The Hadith Qudsi presents the prayer as divided between Allah and His servant, with responses to the recitation."
+            },
+            {
+                section: "examPrep",
+                q: "If you mix up 'Ayn and Ghayn while reviewing recitation, what is the best memory hook from the guide?",
+                options: ["'Ayn is a middle-throat squeeze; Ghayn is an upper-throat gargle.", "Both are bottom-throat sounds from the chest.", "Ghayn is made by the tongue touching molars like Daad.", "'Ayn is the same as a simple English A."],
+                answer: 0,
+                explain: "The guide contrasts 'Ayn as the middle-throat squeeze and Ghayn as the upper-throat gargle."
+            },
+            {
+                section: "examPrep",
+                q: "Which set correctly groups the six throat letters by location?",
+                options: ["Top: Ghayn/Khaa; Middle: 'Ayn/Haa (ح); Bottom: Haa (هـ)/Hamzah.", "Top: Daad/Wa; Middle: La/Ta; Bottom: Sirat/Mustaqeem.", "Top: Hamzah/Daad; Middle: Wa/La; Bottom: Ghayn/Khaa.", "Top: Ar-Rahman/Ar-Raheem; Middle: Rabb/Maliki; Bottom: Alayhim/Ghayri."],
+                answer: 0,
+                explain: "That exact top, middle, and bottom grouping matches the recitation map."
+            },
+            {
+                section: "examPrep",
+                q: "For a final exam short-answer, which response best summarizes why Al-Fatiha is central to daily worship?",
+                options: ["It gathers praise, mercy, accountability, worship, reliance, guidance, and the path to avoid in the verses recited every prayer.", "It is central only because it has colorful study cards.", "It is mostly about one historical story and no prayer meaning.", "It is only a pronunciation exercise with no spiritual message."],
+                answer: 0,
+                explain: "This summary ties together the guide’s major themes and why Al-Fatiha is recited repeatedly in prayer."
+            }
+        ];
+
+        const sectionTargets = {
+            lexicon: document.getElementById("lexicon-questions"),
+            meanings: document.getElementById("meanings-questions"),
+            story: document.getElementById("story-questions"),
+            recitation: document.getElementById("recitation-questions"),
+            examPrep: document.getElementById("exam-prep-questions")
+        };
+
+        const answers = {};
+
+        function renderQuiz() {
+            questions.forEach((item, index) => {
+                const card = document.createElement("article");
+                card.id = `question-${index}`;
+                card.className = "question-card bg-darkplum-950/75 border border-purple-950/70 rounded-2xl p-5 md:p-6 shadow-md space-y-4";
+                card.dataset.index = index;
+
+                const optionsMarkup = item.options.map((option, optionIndex) => `
+                    <button type="button" class="quiz-option" data-question="${index}" data-option="${optionIndex}" onclick="selectAnswer(${index}, ${optionIndex})">
+                        <span class="font-black text-pink-300 mr-2">${String.fromCharCode(65 + optionIndex)}.</span>${option}
+                    </button>
+                `).join("");
+
+                card.innerHTML = `
+                    <div class="flex flex-col md:flex-row md:items-start justify-between gap-3">
+                        <h3 class="quiz-question text-white font-black">Q${index + 1}. ${item.q}</h3>
+                        <span class="text-xs font-black tracking-widest uppercase text-pink-400 bg-purple-950/60 border border-purple-900/70 rounded-full px-3 py-1 shrink-0">${item.section}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optionsMarkup}</div>
+                    <p class="explanation hidden quiz-text text-sm rounded-xl border border-purple-900/50 bg-purple-950/45 p-4 text-purple-200"></p>
+                `;
+
+                sectionTargets[item.section].appendChild(card);
+            });
+        }
+
+        function selectAnswer(questionIndex, optionIndex) {
+            answers[questionIndex] = optionIndex;
+            document.querySelectorAll(`[data-question="${questionIndex}"]`).forEach(button => {
+                button.classList.remove("selected");
+            });
+            document.querySelector(`[data-question="${questionIndex}"][data-option="${optionIndex}"]`).classList.add("selected");
+        }
+
+        function gradeQuiz() {
+            let score = 0;
+
+            questions.forEach((item, index) => {
+                const card = document.getElementById(`question-${index}`);
+                const explanation = card.querySelector(".explanation");
+                const selected = answers[index];
+
+                card.querySelectorAll(".quiz-option").forEach(button => {
+                    const optionIndex = Number(button.dataset.option);
+                    button.classList.remove("correct", "incorrect");
+
+                    if (optionIndex === item.answer) {
+                        button.classList.add("correct");
+                    }
+                    if (selected === optionIndex && selected !== item.answer) {
+                        button.classList.add("incorrect");
+                    }
+                });
+
+                if (selected === item.answer) {
+                    score++;
+                }
+
+                explanation.classList.remove("hidden");
+                explanation.textContent = selected === undefined
+                    ? `Not answered yet. ${item.explain}`
+                    : item.explain;
+            });
+
+            const displays = [
+                document.getElementById("score-display"),
+                document.getElementById("bottom-score-display")
+            ];
+            const messages = [
+                document.getElementById("score-message"),
+                document.getElementById("bottom-score-message")
+            ];
+            displays.forEach(display => {
+                if (display) display.textContent = `${score} / ${questions.length}`;
+            });
+
+            let scoreMessage;
+            const percent = score / questions.length;
+            if (score === questions.length) {
+                scoreMessage = "Perfect score. Beautiful review work.";
+            } else if (percent >= 0.86) {
+                scoreMessage = "Excellent. Only a little polishing left.";
+            } else if (percent >= 0.70) {
+                scoreMessage = "Strong foundation. Revisit the missed cards together.";
+            } else {
+                scoreMessage = "Keep this gentle: review the guide, then try again.";
+            }
+            messages.forEach(message => {
+                if (message) message.textContent = scoreMessage;
+            });
+
+            document.getElementById("bottom-score-panel").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function resetQuiz() {
+            Object.keys(answers).forEach(key => delete answers[key]);
+            document.querySelectorAll(".quiz-option").forEach(button => {
+                button.classList.remove("selected", "correct", "incorrect");
+            });
+            document.querySelectorAll(".explanation").forEach(el => {
+                el.classList.add("hidden");
+                el.textContent = "";
+            });
+            document.querySelectorAll("textarea").forEach(textarea => {
+                textarea.value = "";
+            });
+            document.getElementById("score-display").textContent = `-- / ${questions.length}`;
+            document.getElementById("score-message").textContent = "Complete the quiz, then check it.";
+            document.getElementById("bottom-score-display").textContent = `-- / ${questions.length}`;
+            document.getElementById("bottom-score-message").textContent = "Complete the quiz, then check it. Your answers and explanations will appear above.";
+            document.getElementById("section-exam-prep").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function changeFontSize(size) {
+            const mainBody = document.getElementById("main-body");
+            mainBody.classList.remove("font-size-normal", "font-size-large", "font-size-xlarge");
+
+            document.getElementById("btn-size-normal").className = "text-xs font-bold px-2.5 py-1 rounded-lg text-purple-300 hover:text-white transition-all";
+            document.getElementById("btn-size-large").className = "text-xs font-bold px-2.5 py-1 rounded-lg text-purple-300 hover:text-white transition-all";
+            document.getElementById("btn-size-xlarge").className = "text-xs font-bold px-2.5 py-1 rounded-lg text-purple-300 hover:text-white transition-all";
+
+            if (size === "normal") {
+                mainBody.classList.add("font-size-normal");
+                document.getElementById("btn-size-normal").className = "text-xs font-bold px-2.5 py-1 rounded-lg bg-pink-600 text-white transition-all shadow-md";
+            } else if (size === "large") {
+                mainBody.classList.add("font-size-large");
+                document.getElementById("btn-size-large").className = "text-xs font-bold px-2.5 py-1 rounded-lg bg-pink-600 text-white transition-all shadow-md";
+            } else if (size === "xlarge") {
+                mainBody.classList.add("font-size-xlarge");
+                document.getElementById("btn-size-xlarge").className = "text-xs font-bold px-2.5 py-1 rounded-lg bg-pink-600 text-white transition-all shadow-md";
+            }
+
+            localStorage.setItem("fatiha_quiz_fontsize", size);
+        }
+
+        window.onload = function() {
+            renderQuiz();
+            const savedSize = localStorage.getItem("fatiha_quiz_fontsize");
+            if (savedSize) {
+                changeFontSize(savedSize);
+            }
+            document.getElementById("score-display").textContent = `-- / ${questions.length}`;
+            document.getElementById("bottom-score-display").textContent = `-- / ${questions.length}`;
+        };
+    </script>
+</body>
+</html>
